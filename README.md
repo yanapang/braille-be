@@ -1,6 +1,15 @@
 # Braille Inspector Backend
 
-Express + liblouis translation API for English UEB 2024 Braille output.
+Translation API behind [Braille Code Converter](https://braille.aaconsultant.org). It converts English text to UEB Braille with liblouis and runs on AWS Lambda behind API Gateway.
+
+- Frontend: https://github.com/yanapang/braille-fe
+
+## Highlights
+
+- `POST /api/translate` converts English text to UEB Braille, with the input length capped by `MAX_TEXT_LENGTH`
+- Runs as a Lambda handler in production, and as an Express server locally or in a container
+- Deployment publishes an immutable Lambda version, invokes the translation route, and only then moves the `live` alias
+- Request logs leave out the source text; Prometheus metrics are exposed for local and container runs
 
 ## Commands
 
